@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#e8f4fd" />
+  <title>Cricket Trivia – Google Pixel India</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      background: linear-gradient(160deg, #c9e8f8 0%, #ddf0fb 50%, #e8f6fd 100%);
+      min-height: 100vh;
+      padding: 16px 12px 32px;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.72);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(66,133,244,0.13), 0 1px 6px rgba(66,133,244,0.08);
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .google-bar { width: 100%; height: 5px; display: flex; }
+    .google-bar div { flex: 1; }
+    .gb-red    { background: #EA4335; }
+    .gb-yellow { background: #FBBC04; }
+    .gb-green  { background: #34A853; }
+    .gb-blue   { background: #4285F4; }
+
+    .screen { display: block; }
+    .screen-hidden { display: none; }
+
+    /* ── HEADER ── */
+    .top-header {
+      background: rgba(232,244,253,0.85);
+      padding: 14px 20px 12px;
+      border-bottom: 1px solid rgba(66,133,244,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-row  { display: flex; align-items: center; gap: 10px; }
+    .brand-name { font-size: 13px; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
+    .brand-sub  { font-size: 10px; color: #5f8aaa; }
+
+    /* ── START ── */
+    .start-body { padding: 28px 24px; text-align: center; }
+
+    .cricket-icon {
+      width: 92px; height: 92px;
+      background: linear-gradient(145deg, #1a2a4a, #1a3a6e);
+      border-radius: 24px;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(26,58,110,0.25);
+    }
+    .icon-badge {
+      position: absolute; bottom: -6px; right: -6px;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #e8f4fd;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .start-title { font-size: 28px; font-weight: 700; color: #1a2a4a; margin-bottom: 6px; }
+    .start-sub   { font-size: 14px; color: #4a7a9b; margin-bottom: 24px; }
+
+    .stats-row {
+      background: rgba(255,255,255,0.7);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(66,133,244,0.15);
+      display: flex; justify-content: space-around; align-items: center;
+      box-shadow: 0 2px 8px rgba(66,133,244,0.07);
+    }
+    .stat-item { text-align: center; }
+    .stat-num  { font-size: 24px; font-weight: 700; }
+    .stat-lbl  { font-size: 11px; color: #5f8aaa; margin-top: 2px; }
+    .stat-div  { width: 1px; height: 32px; background: rgba(66,133,244,0.2); }
+
+    /* ── BUTTONS ── */
+    .btn-main {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      outline: none;
+      box-shadow: 0 3px 12px rgba(26,115,232,0.35);
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: rgba(255,255,255,0.8);
+      color: #4a7a9b;
+      border: 1px solid rgba(66,133,244,0.25);
+      border-radius: 14px;
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 20px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      outline: none;
+    }
+
+    .google-dots { display: flex; align-items: center; justify-content: center; gap: 5px; padding-bottom: 4px; }
+    .gdot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .gdots-label { font-size: 11px; color: #8ab8d4; margin-left: 4px; }
+
+    /* ── QUESTION ── */
+    .q-inner { padding: 16px 20px 24px; }
+
+    .q-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .q-brand  { display: flex; align-items: center; gap: 6px; }
+    .q-brand-lbl { font-size: 11px; font-weight: 600; color: #4a7a9b; }
+    .pdots { display: flex; gap: 5px; }
+    .pdot  { width: 26px; height: 4px; border-radius: 2px; background: rgba(66,133,244,0.2); display: inline-block; }
+
+    .timer-pill {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 20px;
+      padding: 5px 10px;
+      border: 1px solid rgba(66,133,244,0.2);
+    }
+    .timer-num { font-size: 13px; font-weight: 700; color: #1a73e8; min-width: 16px; }
+
+    .timer-track { height: 4px; background: rgba(66,133,244,0.15); border-radius: 2px; margin-bottom: 18px; overflow: hidden; }
+    .timer-fill  { height: 100%; width: 100%; background: #4285F4; border-radius: 2px; transition: width 1s linear; }
+
+    .q-step { font-size: 12px; font-weight: 600; color: #5f8aaa; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+    .q-card {
+      background: rgba(255,255,255,0.8);
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(66,133,244,0.15);
+      min-height: 88px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(66,133,244,0.07);
+    }
+    .q-text { font-size: 16px; font-weight: 600; color: #1a2a4a; text-align: center; line-height: 1.55; }
+
+    /* Option buttons */
+    .opt-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(66,133,244,0.2);
+      border-radius: 14px;
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a2a4a;
+      cursor: pointer;
+      margin-bottom: 9px;
+      text-align: left;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      position: relative;
+      z-index: 2;
+      outline: none;
+      min-height: 52px;
+      box-shadow: 0 1px 4px rgba(66,133,244,0.06);
+    }
+
+    .opt-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .opt-letter {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(66,133,244,0.1);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #4285F4;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct             { background: #e6f4ea !important; border-color: #34A853 !important; }
+    .opt-btn.correct .opt-letter { background: #34A853; color: #fff; }
+    .opt-btn.wrong               { background: #fce8e6 !important; border-color: #EA4335 !important; }
+    .opt-btn.wrong   .opt-letter { background: #EA4335; color: #fff; }
+    .opt-btn:disabled            { opacity: 1; -webkit-opacity: 1; }
+
+    .feedback {
+      padding: 11px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; text-align: center;
+      display: none; margin-top: 4px;
+    }
+    .fb-show    { display: block; }
+    .fb-correct { background: #e6f4ea; color: #137333; }
+    .fb-wrong   { background: #fce8e6; color: #c5221f; }
+    .fb-timeout { background: #fef7e0; color: #b06000; }
+
+    /* ── RESULT ── */
+    .result-body { padding: 24px 24px 28px; text-align: center; }
+    .result-brand { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .result-brand-lbl { font-size: 13px; font-weight: 600; color: #1a2a4a; }
+
+    .result-icon  { width: 76px; height: 76px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 32px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .result-score { font-size: 56px; font-weight: 700; color: #1a2a4a; line-height: 1; }
+    .result-sub   { font-size: 13px; color: #5f8aaa; margin-bottom: 18px; margin-top: 4px; }
+
+    .result-stats { display: flex; gap: 8px; margin-bottom: 18px; }
+    .rs-item { flex: 1; background: rgba(255,255,255,0.75); border-radius: 14px; padding: 12px 8px; border: 1px solid rgba(66,133,244,0.15); box-shadow: 0 1px 4px rgba(66,133,244,0.06); }
+    .rs-num  { font-size: 22px; font-weight: 700; }
+    .rs-lbl  { font-size: 11px; color: #5f8aaa; margin-top: 2px; }
+    .result-msg { font-size: 14px; color: #3a5a7a; line-height: 1.6; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START -->
+  <div id="screen-start" class="screen">
+    <div class="google-bar"><div class="gb-red"></div><div class="gb-yellow"></div><div class="gb-green"></div><div class="gb-blue"></div></div>
+    <div class="top-header">
+      <div class="brand-row">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" fill="#fff" stroke="#c9e0f0" stroke-width="1"/>
+          <path d="M21 14.5c0-.33-.03-.65-.08-.96H14v1.82h3.93a3.35 3.35 0 01-1.46 2.2v1.82h2.36C20.33 18.09 21 16.44 21 14.5z" fill="#4285F4"/>
+          <path d="M14 21c1.97 0 3.62-.65 4.83-1.77l-2.36-1.83c-.65.44-1.49.7-2.47.7-1.9 0-3.51-1.28-4.08-3h-2.43v1.89A7 7 0 0014 21z" fill="#34A853"/>
+          <path d="M9.92 15.1A4.2 4.2 0 019.7 14c0-.38.07-.75.22-1.1V11H7.5A7 7 0 007 14c0 1.13.27 2.2.5 3l2.42-1.9z" fill="#FBBC04"/>
+          <path d="M14 9.7c1.07 0 2.03.37 2.79 1.09l2.08-2.08A7 7 0 007.5 11l2.42 1.9C10.49 10.98 12.1 9.7 14 9.7z" fill="#EA4335"/>
+        </svg>
+        <div><div class="brand-name">Google Pixel India</div><div class="brand-sub">Made by Google</div></div>
+      </div>
+    </div>
+
+    <div class="start-body">
+      <div style="display:flex;justify-content:center;">
+        <div class="cricket-icon">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <ellipse cx="26" cy="20" rx="14" ry="14" fill="#c0392b"/>
+            <path d="M12 20 Q26 16 40 20" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M12 20 Q26 24 40 20" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <rect x="23.5" y="32" width="5" height="12" rx="1.5" fill="#c8a96e"/>
+            <rect x="22" y="30" width="8" height="4" rx="1" fill="#a07840"/>
+          </svg>
+          <div class="icon-badge">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="7" fill="#FBBC04"/>
+              <path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="start-title">Cricket Trivia</div>
+      <div class="start-sub">Answer right. Win Big Rewards.</div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num" style="color:#EA4335;">3</div><div class="stat-lbl">Questions</div></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><div class="stat-num" style="color:#4285F4;">15s</div><div class="stat-lbl">Per Q</div></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><div class="stat-num" style="color:#34A853;">★</div><div class="stat-lbl">Rewards</div></div>
+      </div>
+      <button id="btn-start" class="btn-main" type="button">Start &amp; Win Big Rewards</button>
+      <div class="google-dots">
+        <span class="gdot" style="background:#EA4335;"></span>
+        <span class="gdot" style="background:#FBBC04;"></span>
+        <span class="gdot" style="background:#34A853;"></span>
+        <span class="gdot" style="background:#4285F4;"></span>
+        <span class="gdots-label">Google Pixel India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="screen-question" class="screen screen-hidden">
+    <div class="google-bar"><div class="gb-red"></div><div class="gb-yellow"></div><div class="gb-green"></div><div class="gb-blue"></div></div>
+    <div class="q-inner">
+      <div class="q-topbar">
+        <div class="q-brand">
+          <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
+            <path d="M21 14.5c0-.33-.03-.65-.08-.96H14v1.82h3.93a3.35 3.35 0 01-1.46 2.2v1.82h2.36C20.33 18.09 21 16.44 21 14.5z" fill="#4285F4"/>
+            <path d="M14 21c1.97 0 3.62-.65 4.83-1.77l-2.36-1.83c-.65.44-1.49.7-2.47.7-1.9 0-3.51-1.28-4.08-3h-2.43v1.89A7 7 0 0014 21z" fill="#34A853"/>
+            <path d="M9.92 15.1A4.2 4.2 0 019.7 14c0-.38.07-.75.22-1.1V11H7.5A7 7 0 007 14c0 1.13.27 2.2.5 3l2.42-1.9z" fill="#FBBC04"/>
+            <path d="M14 9.7c1.07 0 2.03.37 2.79 1.09l2.08-2.08A7 7 0 007.5 11l2.42 1.9C10.49 10.98 12.1 9.7 14 9.7z" fill="#EA4335"/>
+          </svg>
+          <span class="q-brand-lbl" id="q-label">Q1 of 3</span>
+        </div>
+        <div class="pdots">
+          <span class="pdot" id="d0"></span>
+          <span class="pdot" id="d1"></span>
+          <span class="pdot" id="d2"></span>
+        </div>
+        <div class="timer-pill">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#5f8aaa" stroke-width="1.3"/><path d="M8 5v3l2 1.5" stroke="#5f8aaa" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="timer-num" id="timer-num">15</span>
+        </div>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timer-bar"></div></div>
+      <div class="q-step" id="q-step">Question 1 of 3</div>
+      <div class="q-card"><div class="q-text" id="q-text"></div></div>
+      <div id="opts"></div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen screen-hidden">
+    <div class="google-bar"><div class="gb-red"></div><div class="gb-yellow"></div><div class="gb-green"></div><div class="gb-blue"></div></div>
+    <div class="result-body">
+      <div class="result-brand">
+        <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+          <path d="M21 14.5c0-.33-.03-.65-.08-.96H14v1.82h3.93a3.35 3.35 0 01-1.46 2.2v1.82h2.36C20.33 18.09 21 16.44 21 14.5z" fill="#4285F4"/>
+          <path d="M14 21c1.97 0 3.62-.65 4.83-1.77l-2.36-1.83c-.65.44-1.49.7-2.47.7-1.9 0-3.51-1.28-4.08-3h-2.43v1.89A7 7 0 0014 21z" fill="#34A853"/>
+          <path d="M9.92 15.1A4.2 4.2 0 019.7 14c0-.38.07-.75.22-1.1V11H7.5A7 7 0 007 14c0 1.13.27 2.2.5 3l2.42-1.9z" fill="#FBBC04"/>
+          <path d="M14 9.7c1.07 0 2.03.37 2.79 1.09l2.08-2.08A7 7 0 007.5 11l2.42 1.9C10.49 10.98 12.1 9.7 14 9.7z" fill="#EA4335"/>
+        </svg>
+        <span class="result-brand-lbl">Google Pixel India</span>
+      </div>
+      <div style="display:flex;justify-content:center;"><div class="result-icon" id="r-icon"></div></div>
+      <div class="result-score" id="r-score"></div>
+      <div class="result-sub">out of 3 correct</div>
+      <div class="result-stats">
+        <div class="rs-item"><div class="rs-num" style="color:#34A853;" id="r-correct"></div><div class="rs-lbl">Correct</div></div>
+        <div class="rs-item"><div class="rs-num" style="color:#EA4335;" id="r-wrong"></div><div class="rs-lbl">Wrong</div></div>
+        <div class="rs-item"><div class="rs-num" style="color:#4285F4;" id="r-avg"></div><div class="rs-lbl">Avg time</div></div>
+      </div>
+      <div class="result-msg" id="r-msg"></div>
+      <button id="btn-claim" class="btn-main" type="button">Win Big Rewards</button>
+      <button id="btn-replay" class="btn-secondary" type="button">Play Again</button>
+      <div class="google-dots">
+        <span class="gdot" style="background:#EA4335;"></span>
+        <span class="gdot" style="background:#FBBC04;"></span>
+        <span class="gdot" style="background:#34A853;"></span>
+        <span class="gdot" style="background:#4285F4;"></span>
+        <span class="gdots-label">Google Pixel India</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var QS=[
+    {q:"How many overs are there in a One Day International (ODI) match?",opts:["40 overs","45 overs","50 overs","60 overs"],ans:2},
+    {q:"How many overs can a single bowler bowl in a T20 cricket match?",opts:["2 overs","3 overs","4 overs","5 overs"],ans:2},
+    {q:"How many days can a Test cricket match last?",opts:["3 days","4 days","6 days","5 days"],ans:3}
+  ];
+  var GCOLS=['#EA4335','#FBBC04','#34A853','#4285F4'];
+  var cq=0,score=0,answered=false,tmr=null,timeLeft=15,times=[],qStart=0;
+
+  function onTap(el,fn){
+    var busy=false;
+    function go(e){
+      e.preventDefault();e.stopPropagation();
+      if(busy)return;busy=true;
+      setTimeout(function(){busy=false;},600);
+      fn();
+    }
+    el.addEventListener('touchend',go,{passive:false});
+    el.addEventListener('click',go,false);
+  }
+
+  function show(id){
+    ['screen-start','screen-question','screen-result'].forEach(function(s){
+      var el=document.getElementById(s);
+      s===id?el.classList.remove('screen-hidden'):el.classList.add('screen-hidden');
+    });
+    window.scrollTo(0,0);
+  }
+
+  function startGame(){cq=0;score=0;times=[];show('screen-question');loadQ();}
+
+  function loadQ(){
+    answered=false;timeLeft=15;qStart=Date.now();
+    var q=QS[cq];
+    document.getElementById('q-label').textContent='Q'+(cq+1)+' of 3';
+    document.getElementById('q-step').textContent='Question '+(cq+1)+' of 3';
+    document.getElementById('q-text').textContent=q.q;
+    var fb=document.getElementById('fb');
+    fb.className='feedback';fb.textContent='';
+    ['d0','d1','d2'].forEach(function(id,i){
+      document.getElementById(id).style.background=i<cq?'#34A853':i===cq?GCOLS[i]:'rgba(66,133,244,0.2)';
+    });
+    var opts=document.getElementById('opts');
+    opts.innerHTML='';
+    ['A','B','C','D'].forEach(function(letter,i){
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='opt-btn';
+      btn.innerHTML='<span class="opt-inner"><span class="opt-letter">'+letter+'</span>'+q.opts[i]+'</span>';
+      (function(idx,b){onTap(b,function(){pick(idx,b);});})(i,btn);
+      opts.appendChild(btn);
+    });
+    updateBar(15);clearInterval(tmr);
+    tmr=setInterval(function(){
+      timeLeft--;updateBar(timeLeft);
+      if(timeLeft<=0){clearInterval(tmr);if(!answered)timeUp();}
+    },1000);
+  }
+
+  function updateBar(t){
+    document.getElementById('timer-num').textContent=t;
+    document.getElementById('timer-bar').style.width=Math.round((t/15)*100)+'%';
+    var c=t<=5?'#EA4335':'#4285F4';
+    document.getElementById('timer-bar').style.background=c;
+    document.getElementById('timer-num').style.color=c;
+  }
+
+  function disableAll(){
+    var btns=document.querySelectorAll('.opt-btn');
+    for(var i=0;i<btns.length;i++)btns[i].disabled=true;
+    return btns;
+  }
+
+  function pick(idx,btn){
+    if(answered)return;
+    answered=true;clearInterval(tmr);
+    times.push(Math.min(Math.round((Date.now()-qStart)/1000),15));
+    var q=QS[cq];var btns=disableAll();
+    var fb=document.getElementById('fb');
+    if(idx===q.ans){
+      score++;btn.classList.add('correct');
+      fb.className='feedback fb-show fb-correct';fb.textContent='Correct! Well played.';
+    } else {
+      btn.classList.add('wrong');btns[q.ans].classList.add('correct');
+      fb.className='feedback fb-show fb-wrong';fb.textContent='Wrong. Answer: '+q.opts[q.ans];
+    }
+    setTimeout(function(){cq++;cq<3?loadQ():showResult();},1600);
+  }
+
+  function timeUp(){
+    answered=true;times.push(15);
+    var q=QS[cq];var btns=disableAll();
+    btns[q.ans].classList.add('correct');
+    var fb=document.getElementById('fb');
+    fb.className='feedback fb-show fb-timeout';
+    fb.textContent="Time's up! Answer: "+q.opts[q.ans];
+    setTimeout(function(){cq++;cq<3?loadQ():showResult();},1600);
+  }
+
+  function showResult(){
+    show('screen-result');
+    document.getElementById('r-score').textContent=score;
+    document.getElementById('r-correct').textContent=score;
+    document.getElementById('r-wrong').textContent=3-score;
+    var avg=times.length?Math.round(times.reduce(function(a,b){return a+b;},0)/times.length):0;
+    document.getElementById('r-avg').textContent=avg+'s';
+    var icon=document.getElementById('r-icon'),msg=document.getElementById('r-msg'),btn=document.getElementById('btn-claim');
+    btn.disabled=false;btn.textContent='Win Big Rewards';btn.style.background='#1a73e8';btn.style.color='#fff';
+    if(score===3){icon.style.background='#fef7e0';icon.textContent='🏆';msg.textContent='Perfect score! You know your cricket. Your big reward is waiting.';btn.style.display='block';}
+    else if(score===2){icon.style.background='#e6f4ea';icon.textContent='🎯';msg.textContent='2 out of 3 — great effort! You qualify for a big reward.';btn.style.display='block';}
+    else if(score===1){icon.style.background='rgba(255,255,255,0.8)';icon.textContent='🏏';msg.textContent='1 correct. Keep practicing — the crease needs you!';btn.style.display='none';}
+    else{icon.style.background='#fce8e6';icon.textContent='🔄';msg.textContent='No score this time. Give it another shot!';btn.style.display='none';}
+  }
+
+  onTap(document.getElementById('btn-start'),startGame);
+  onTap(document.getElementById('btn-replay'),startGame);
+  onTap(document.getElementById('btn-claim'),function(){
+    var btn=document.getElementById('btn-claim');
+    btn.textContent='Reward coming soon!';
+    btn.style.background='rgba(255,255,255,0.8)';
+    btn.style.color='#1a73e8';
+    btn.disabled=true;
+  });
+})();
+</script>
+</body>
+</html>
